@@ -22,6 +22,7 @@ class UploadResponse(BaseModel):
     storage_path: str
     file_size: int
     upload_status: UploadStatus
+    data_quality_report: dict[str, Any] | None = None
     created_at: datetime
 
 

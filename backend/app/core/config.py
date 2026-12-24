@@ -1,7 +1,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     database_url: str
     test_database_url: str | None = None
+    upload_storage_dir: Path = BACKEND_DIR / "storage" / "uploads"
+    max_upload_size_bytes: int = Field(default=10 * 1024 * 1024, gt=0)
 
     @field_validator("database_url")
     @classmethod
@@ -26,6 +28,21 @@ class Settings(BaseSettings):
                 "DATABASE_URL must start with 'postgresql+psycopg://' or 'postgresql://'."
             )
         return cleaned
+
+    @field_validator("upload_storage_dir", mode="before")
+    @classmethod
+    def resolve_upload_storage_dir(cls, value: str | Path) -> Path:
+        if isinstance(value, str):
+            cleaned = value.strip()
+            if not cleaned:
+                raise ValueError("UPLOAD_STORAGE_DIR must not be empty.")
+            path = Path(cleaned)
+        else:
+            path = value
+        path = path.expanduser()
+        if not path.is_absolute():
+            path = BACKEND_DIR / path
+        return path.resolve()
 
 
 @lru_cache

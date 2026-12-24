@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError, OperationalError, SQLAlchemyError
 
-from app.api import records, vehicles
+from app.api import records, uploads, vehicles
 
 logger = logging.getLogger(__name__)
 
@@ -59,4 +59,5 @@ def health_check() -> dict[str, str]:
 
 
 app.include_router(vehicles.router)
+app.include_router(uploads.router)
 app.include_router(records.router)

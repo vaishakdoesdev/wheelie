@@ -8,42 +8,9 @@ from app.repositories import records as records_repo
 from app.schemas.records import (
     AnalysisJobResponse,
     DiagnosticReportResponse,
-    UploadResponse,
 )
 
 router = APIRouter()
-
-
-@router.get(
-    "/uploads",
-    response_model=list[UploadResponse],
-    tags=["uploads"],
-    status_code=status.HTTP_200_OK,
-)
-def list_uploads(
-    vehicle_id: uuid.UUID | None = None,
-    db: Session = Depends(get_db),
-) -> list[UploadResponse]:
-    return records_repo.list_uploads(db, vehicle_id=vehicle_id)
-
-
-@router.get(
-    "/uploads/{upload_id}",
-    response_model=UploadResponse,
-    tags=["uploads"],
-    status_code=status.HTTP_200_OK,
-)
-def get_upload(
-    upload_id: uuid.UUID,
-    db: Session = Depends(get_db),
-) -> UploadResponse:
-    upload = records_repo.get_upload(db, upload_id)
-    if upload is None:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND,
-            detail="Upload not found.",
-        )
-    return upload
 
 
 @router.get(

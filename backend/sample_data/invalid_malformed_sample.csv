@@ -1,0 +1,5 @@
+timestamp,engine_rpm,vehicle_speed,engine_coolant_temp
+2026-06-15T10:00:00Z,820,0,78.5
+2026-06-15T10:00:01Z,1150,8
+2026-06-15T10:00:02Z,"1850,24,79.8,extra_unexpected_value
+2026-06-15T10:00:03Z,2320,42,81.0
